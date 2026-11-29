@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Inside <head> -->
+    <link rel="stylesheet" href="%20styles.css">
+
+    <!-- Right before </body> -->
+    <script src="%20app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse the complete NexaStore catalog of 10 hardware and workspace products.">
+    <title>NexaStore | Products Catalog</title>
+</head>
+<body>
+<a href="#main-content">Skip to main content</a>
+
+<header>
+    <div>
+        <a href="Index.html" aria-label="NexaStore Home">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLif8zcfyAjlFQiDPagJhR32UueEFUIYK2kNilxBsDrz0K9Gry-nE1qdk&s=10" alt="NexaStore Company Logo" width="60" height="48">
+        </a>
+    </div>
+
+    <nav aria-label="Primary Navigation">
+        <ul>
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Products.html" aria-current="page">Products</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="cantact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<hr>
+
+<main id="main-content">
+    <h1>Product Catalog</h1>
+    <p>Showing all 10 available items in stock.</p>
+
+    <!-- Product 1 -->
+    <article id="prod-1">
+        <h2>1. KeyChronos Pro Mechanical Keyboard</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxa_SI-Dat7JLaud-LDHiP_42glHebd2DIwWnytcfa-Q&s=10" alt="KeyChronos Pro 75% Aluminum Mechanical Keyboard" width="280" height="200">
+        <p>Compact 75% layout mechanical keyboard engineered for programmers and writers, featuring acoustic silicone dampening and PBT double-shot keycaps.</p>
+        <p><strong>Price:</strong> <data value="149.00">$149.00</data></p>
+        <h3>Specifications</h3>
+        <dl>
+            <dt>Switches</dt>
+            <dd>Tactile Brown (Hot-Swappable 5-pin)</dd>
+            <dt>Connectivity</dt>
+            <dd>Bluetooth 5.3, 2.4GHz Wireless, USB-C Wired</dd>
+            <dt>Chassis Material</dt>
+            <dd>6063 CNC Anodized Aluminum</dd>
+        </dl>
+        <form action="checkout.html" method="get">
+            <input type="hidden" name="product_id" value="prod-1">
+            <label for="qty-1">Quantity:</label>
+            <input type="number" id="qty-1" name="quantity" value="1" min="1" max="10" required>
+            <button type="submit">Add to Cart</button>
+        </form>
+    </article>
+
+    <hr>
+
+    <!-- Product 2 -->
+    <article id="prod-2">
+        <h2>2. AuraSound ANC Studio Headphones</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiH5hJ-fQN6LqYyMOgSFR5KC4LMIzlKh5iTfgGnbM3uA&s=10" alt="AuraSound Over-Ear Active Noise Cancelling Headphones" width="280" height="200">
+        <p>Closed-back reference headphones combining studio-grade planar clarity with hybrid active noise cancellation for open offices and travel.</p>
+        <p><strong>Price:</strong> <data value="279.00">$279.00</data></p>
+        <h3>Specifications</h3>
+        <dl>
+            <dt>Driver Size</dt>
+            <dd>40mm Planar Magnetic</dd>
+            <dt>Battery Life</dt>
+            <dd>Up to 45 hours (ANC On)</dd>
+            <dt>Codecs</dt>
+            <dd>LDAC, aptX Adaptive, AAC, SBC</dd>
+        </dl>
+        <form action="checkout.html" method="get">
+            <input type="hidden" name="product_id" value="prod-2">
+            <label for="qty-2">Quantity:</label>
+            <input type="number" id="qty-2" name="quantity" value="1" min="1" max="10" required>
+            <button type="submit">Add to Cart</button>
+        </form>
+    </article>
+
+    <hr>
+
+    <!-- Product 3 -->
+    <article id="prod-3">
+        <h2>3. VisionUltra 34" Curved OLED Monitor</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQexRYkYQsDjn8RhlV-loBarDageZmCCipDk---gM_XJA&s=10" alt="VisionUltra 34-inch Curved Ultrawide OLED Display" width="280" height="200">
+        <p>1800R curved QD-OLED ultrawide monitor delivering true blacks, instantaneous 0.03ms response time, and single-cable laptop docking.</p>
+        <p><strong>Price:</strong> <data value="799.00">$799.00</data></p>
+        <h3>Specifications</h3>
+        <dl>
+            <dt>Resolution</dt>
+            <dd>3440 x 1440 (UWQHD) at 240Hz</dd>
+            <dt>Color Gamut</dt>
+            <dd>99.3% DCI-P3, Delta E less than 2</dd>
+            <dt>Ports</dt>
+            <dd>2x HDMI 2.1, 1x DisplayPort 1.4, 1x USB-C (90W PD)</dd>
+        </dl>
+        <form action="checkout.html" method="get">
+            <input type="hidden" name="product_id" value="prod-3">
+            <label for="qty-3">Quantity:</label>
+            <input type="number" id="qty-3" name="quantity" value="1" min="1" max="5" required>
+            <button type="submit">Add to Cart</button>
+        </form>
+    </article>
+
+    <hr>
+
+    <!-- Product 4 -->
+    <article id="prod-4">
+        <h2>4. ErgoGlide Precision Wireless Mouse</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw7Rw2JI3exQWhWoijonaAAThPf8mm0eFJ6OCIAjS9NQ&s=10" alt="ErgoGlide Sculpted Ergonomic Wireless Mouse" width="280" height="200">
+        <p>Contoured right-handed ergonomic mouse featuring an electromagnetic scroll wheel and dual thumb buttons customizable per application.</p>
+        <p><strong>Price:</strong> <data value="89.00">$89.00</data></p>
+        <h3>Specifications</h3>
+        <dl>
+            <dt>Sensor DPI</dt>
+            <dd>200 to 16,000 DPI Optical Sensor</dd>
+            <dt>Weight</dt>
+            <dd>98 grams</dd>
+            <dt>Charging</dt>
+            <dd>USB-C Fast Charge (70 days per full charge)</dd>
+        </dl>
+        <form action="checkout.html" method="get">
+            <input type="hidden" name="product_id" value="prod-4">
+            <label for="qty-4">Quantity:</label>
+            <input type="number" id="qty-4" name="quantity" value="1" min="1" max="10" required>
+            <button type="submit">Add to Cart</button>
+        </form>
+    </article>
+
+    <hr>
+
+    <!-- Product 5 -->
+    <article id="prod-5">
+        <h2>5. ThunderDock 14-in-1 Thunderbolt 4 Hub</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTZJty3KEKFJhPjDp7dR6JOz1PCLc-eL-KsePiQmiW5Q&s=10" alt="ThunderDock Aluminum Thunderbolt 4 Docking Station" width="280" height="200">
+        <p>Expand a single laptop port into dual 4K display outputs, 2.5Gb Ethernet, high-speed SD card readers, and 100W host charging.</p>
+        <p><strong>Price:</strong> <data value="229.00">$229.00</data></p>
+        <h3>Specifications</h3>
+        <dl>
+            <dt>Upstream Power</dt>
+            <dd>100W Charging to Host Laptop</dd>
+            <dt>Display Support</dt>
+            <dd>Dual 4K at 60Hz or Single 8K at 30Hz</dd>
+            <dt>Networking</dt>
+            <dd>2.5Gbps RJ45 Gigabit Ethernet</dd>
+        </dl>
+        <form action="checkout.html" method="get">
+            <input type="hidden" name="product_id" value="prod-5">
+            <label for="qty-5">Quantity:</label>
+            <input type="number" id="qty-5" name="quantity" value="1" min="1" max="10" required>
+            <button type="submit">Add to Cart</button>
+        </form>
+    </article>
+
+    <hr>
+
+    <!-- Product 6 -->
+    <article id="prod-6">
+        <h2>6. VoxCast USB/XLR Dynamic Microphone</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdbEFGzGbWZ7hwA4BeamQdP8P3WZVV3yAcpAQRVOmDeA&s=10" alt="VoxCast Broadcast Dynamic Microphone on Desk Stand" width="280" height="200">
+        <p>Broadcast-grade cardioid dynamic microphone engineered to reject room echo and keyboard noise for podcasts, calls, and streaming.</p>
+        <p><strong>Price:</strong> <data value="169.00">$169.00</data></p>
+        <h3>Specifications</h3>
+        <dl>
+            <dt>Polar Pattern</dt>
+            <dd>Cardioid (Unidirectional)</dd>
+            <dt>Outputs</dt>
+            <dd>Dual USB-C (24-bit/96kHz) and Balanced XLR</dd>
+            <dt>Frequency Response</dt>
+            <dd>50 Hz – 16 kHz</dd>
+        </dl>
+        <form action="checkout.html" method="get">
+            <input type="hidden" name="product_id" value="prod-6">
+            <label for="qty-6">Quantity:</label>
+            <input type="number" id="qty-6" name="quantity" value="1" min="1" max="10" required>
+            <button type="submit">Add to Cart</button>
+        </form>
+    </article>
+
+    <hr>
+
+    <!-- Product 7 -->
+    <article id="prod-7">
+        <h2>7. LumiBar Asymmetric Desk Monitor Light</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhSASLs7JlzHKuB0aFDe7ID3udywAapNj3wlhPjZFTSA&s" alt="LumiBar LED Light Bar Mounted on Top of Monitor" width="280" height="200">
+        <p>Zero-glare optical desk lamp that clips onto any monitor bezel, illuminating your desk surface without reflecting off the screen.</p>
+        <p><strong>Price:</strong> <data value="65.00">$65.00</data></p>
+        <h3>Specifications</h3>
+        <dl>
+            <dt>Color Temperature</dt>
+            <dd>2700K Warm to 6500K Daylight (Stepless)</dd>
+            <dt>Color Rendering</dt>
+            <dd>CRI Ra greater than 97</dd>
+            <dt>Power Input</dt>
+            <dd>5V / 1A via USB-A or USB-C</dd>
+        </dl>
+        <form action="checkout.html" method="get">
+            <input type="hidden" name="product_id" value="prod-7">
+            <label for="qty-7">Quantity:</label>
+            <input type="number" id="qty-7" name="quantity" value="1" min="1" max="10" required>
+            <button type="submit">Add to Cart</button>
+        </form>
+    </article>
+
+    <hr>
+
+    <!-- Product 8 -->
+    <article id="prod-8">
+        <h2>8. StreamCam 4K HDR Pro Webcam</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0XPHBgyH3yvpjeamP1FRX8r1jqZoI5EFHS2wK8ZpbpQ&s=10" alt="StreamCam 4K Glass Lens Webcam with Privacy Shutter" width="280" height="200">
+        <p>Large Sony STARVIS 4K CMOS sensor with phase-detection autofocus and integrated magnetic privacy cover for crisp video conferencing.</p>
+        <p><strong>Price:</strong> <data value="139.00">$139.00</data></p>
+        <h3>Specifications</h3>
+        <dl>
+            <dt>Video Resolution</dt>
+            <dd>4K UHD at 30fps / 1080p at 60fps</dd>
+            <dt>Field of View</dt>
+            <dd>Adjustable 65°, 78°, or 90°</dd>
+            <dt>Mount</dt>
+            <dd>Universal Monitor Clip + Standard 1/4-inch Tripod Thread</dd>
+        </dl>
+        <form action="checkout.html" method="get">
+            <input type="hidden" name="product_id" value="prod-8">
+            <label for="qty-8">Quantity:</label>
+            <input type="number" id="qty-8" name="quantity" value="1" min="1" max="10" required>
+            <button type="submit">Add to Cart</button>
+        </form>
+    </article>
+
+    <hr>
+
+    <!-- Product 9 -->
+    <article id="prod-9">
+        <h2>9. TitanArm Heavy-Duty Gas Spring Monitor Arm</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQeDkDP3lVSTjyeL6MzhuQ1EyR9WYMzLR7vHHqa1T20g&s=10" alt="TitanArm Articulating Aluminum Monitor Mount" width="280" height="200">
+        <p>Counterbalanced mechanical spring arm capable of effortlessly positioning ultrawide displays up to 49 inches with integrated cable channels.</p>
+        <p><strong>Price:</strong> <data value="119.00">$119.00</data></p>
+        <h3>Specifications</h3>
+        <dl>
+            <dt>Load Capacity</dt>
+            <dd>4.4 lbs to 33 lbs (2 kg to 15 kg)</dd>
+            <dt>VESA Compatibility</dt>
+            <dd>75x75mm and 100x100mm Quick-Release Plate</dd>
+            <dt>Mounting Options</dt>
+            <dd>C-Clamp and Grommet Mount Included</dd>
+        </dl>
+        <form action="checkout.html" method="get">
+            <input type="hidden" name="product_id" value="prod-9">
+            <label for="qty-9">Quantity:</label>
+            <input type="number" id="qty-9" name="quantity" value="1" min="1" max="10" required>
+            <button type="submit">Add to Cart</button>
+        </form>
+    </article>
+
+    <hr>
+
+    <!-- Product 10 -->
+    <article id="prod-10">
+        <h2>10. VelocityNVMe 2TB Portable Rugged SSD</h2>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-U7y1BwK2dUykoR45wYvjOvJgyKwT9Fb_ZugmSU6GBA&s=10" alt="VelocityNVMe 2TB USB4 External Solid State Drive" width="280" height="200">
+        <p>Pocket-sized IP65 water- and dust-resistant external solid-state drive built for direct 4K ProRes video recording and rapid project backups.</p>
+        <p><strong>Price:</strong> <data value="189.00">$189.00</data></p>
+        <h3>Specifications</h3>
+        <dl>
+            <dt>Capacity</dt>
+            <dd>2 Terabytes (NVMe PCIe Gen4)</dd>
+            <dt>Transfer Speed</dt>
+            <dd>Up to 2,000 MB/s Read and Write (USB 3.2 Gen 2x2)</dd>
+            <dt>Durability</dt>
+            <dd>IP65 Rated, 3-Meter Drop Protection</dd>
+        </dl>
+        <form action="checkout.html" method="get">
+            <input type="hidden" name="product_id" value="prod-10">
+            <label for="qty-10">Quantity:</label>
+            <input type="number" id="qty-10" name="quantity" value="1" min="1" max="10" required>
+            <button type="submit">Add to Cart</button>
+        </form>
+    </article>
+</main>
+
+<hr>
+
+<footer>
+    <p><a href="Index.html">Back to Home</a> | <a href="checkout.html">Proceed to Checkout</a></p>
+    <p><small>&copy; 2026 NexaStore Inc. All rights reserved.</small></p>
+</footer>
+</body>
+</html>

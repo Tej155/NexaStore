@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Inside <head> -->
+    <link rel="stylesheet" href="%20styles.css">
+
+    <!-- Right before </body> -->
+    <script src="%20app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete your NexaStore order securely.">
+    <title>NexaStore | Checkout</title>
+</head>
+<body>
+<a href="#main-content">Skip to main content</a>
+
+<header>
+    <div>
+        <a href="Index.html" aria-label="NexaStore Home">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLif8zcfyAjlFQiDPagJhR32UueEFUIYK2kNilxBsDrz0K9Gry-nE1qdk&s=10" alt="NexaStore Company Logo" width="60" height="48">
+        </a>
+    </div>
+
+    <nav aria-label="Primary Navigation">
+        <ul>
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Products.html">Products</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="checkout.html" aria-current="page">Checkout</a></li>
+            <li><a href="cantact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<hr>
+
+<main id="main-content">
+    <h1>Checkout</h1>
+
+    <!-- Order Summary Table -->
+    <section aria-labelledby="order-summary-heading">
+        <h2 id="order-summary-heading">Order Summary</h2>
+        <table border="1">
+            <caption>Items currently in your shopping cart</caption>
+            <thead>
+            <tr>
+                <th scope="col">Product</th>
+                <th scope="col">SKU</th>
+                <th scope="col">Unit Price</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Line Total</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>KeyChronos Pro Mechanical Keyboard</td>
+                <td>NX-KB-01</td>
+                <td>$149.00</td>
+                <td>1</td>
+                <td>$149.00</td>
+            </tr>
+            <tr>
+                <td>ErgoGlide Precision Wireless Mouse</td>
+                <td>NX-MS-04</td>
+                <td>$89.00</td>
+                <td>1</td>
+                <td>$89.00</td>
+            </tr>
+            <tr>
+                <td>LumiBar Asymmetric Desk Monitor Light</td>
+                <td>NX-LT-07</td>
+                <td>$65.00</td>
+                <td>2</td>
+                <td>$130.00</td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <th scope="row" colspan="4">Subtotal</th>
+                <td>$368.00</td>
+            </tr>
+            <tr>
+                <th scope="row" colspan="4">Standard Insured Shipping</th>
+                <td>$0.00</td>
+            </tr>
+            <tr>
+                <th scope="row" colspan="4">Estimated Tax (8%)</th>
+                <td>$29.44</td>
+            </tr>
+            <tr>
+                <th scope="row" colspan="4"><strong>Grand Total</strong></th>
+                <td><strong>$397.44</strong></td>
+            </tr>
+            </tfoot>
+        </table>
+    </section>
+
+    <hr>
+
+    <!-- Checkout Form -->
+    <form action="Index.html" method="post">
+        <!-- Customer Information -->
+        <fieldset>
+            <legend>1. Customer Information</legend>
+
+            <p>
+                <label for="cust-name">Full Name *:</label><br>
+                <input type="text" id="cust-name" name="customer_name" autocomplete="name" required>
+            </p>
+
+            <p>
+                <label for="cust-email">Email for Order Receipt *:</label><br>
+                <input type="email" id="cust-email" name="customer_email" autocomplete="email" required>
+            </p>
+
+            <p>
+                <label for="cust-phone">Delivery Contact Phone *:</label><br>
+                <input type="tel" id="cust-phone" name="customer_phone" autocomplete="tel" required>
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Billing Address -->
+        <fieldset>
+            <legend>2. Billing Address</legend>
+
+            <p>
+                <label for="bill-street">Street Address *:</label><br>
+                <input type="text" id="bill-street" name="billing_street" autocomplete="billing street-address" required>
+            </p>
+
+            <p>
+                <label for="bill-city">City *:</label><br>
+                <input type="text" id="bill-city" name="billing_city" autocomplete="billing address-level2" required>
+            </p>
+
+            <p>
+                <label for="bill-state">State / Province *:</label><br>
+                <input type="text" id="bill-state" name="billing_state" autocomplete="billing address-level1" required>
+            </p>
+
+            <p>
+                <label for="bill-zip">Postal / ZIP Code *:</label><br>
+                <input type="text" id="bill-zip" name="billing_zip" autocomplete="billing postal-code" required>
+            </p>
+
+            <p>
+                <label for="bill-country">Country *:</label><br>
+                <select id="bill-country" name="billing_country" autocomplete="billing country" required>
+                    <option value="US">United States</option>
+                    <option value="CA">Canada</option>
+                    <option value="GB">United Kingdom</option>
+                    <option value="IN">India</option>
+                    <option value="DE">Germany</option>
+                    <option value="AU">Australia</option>
+                </select>
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Shipping Address -->
+        <fieldset>
+            <legend>3. Shipping Address</legend>
+
+            <p>
+                <input type="checkbox" id="same-as-billing" name="same_as_billing" value="yes">
+                <label for="same-as-billing">Shipping address is the same as billing address</label>
+            </p>
+
+            <p>
+                <label for="ship-street">Shipping Street Address *:</label><br>
+                <input type="text" id="ship-street" name="shipping_street" autocomplete="shipping street-address" required>
+            </p>
+
+            <p>
+                <label for="ship-city">Shipping City *:</label><br>
+                <input type="text" id="ship-city" name="shipping_city" autocomplete="shipping address-level2" required>
+            </p>
+
+            <p>
+                <label for="ship-state">Shipping State / Province *:</label><br>
+                <input type="text" id="ship-state" name="shipping_state" autocomplete="shipping address-level1" required>
+            </p>
+
+            <p>
+                <label for="ship-zip">Shipping Postal / ZIP Code *:</label><br>
+                <input type="text" id="ship-zip" name="shipping_zip" autocomplete="shipping postal-code" required>
+            </p>
+
+            <p>
+                <label for="ship-country">Shipping Country *:</label><br>
+                <select id="ship-country" name="shipping_country" autocomplete="shipping country" required>
+                    <option value="US">United States</option>
+                    <option value="CA">Canada</option>
+                    <option value="GB">United Kingdom</option>
+                    <option value="IN">India</option>
+                    <option value="DE">Germany</option>
+                    <option value="AU">Australia</option>
+                </select>
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Payment Method & Card Details -->
+        <fieldset>
+            <legend>4. Payment Method &amp; Card Details</legend>
+
+            <fieldset>
+                <legend>Choose Payment Method *:</legend>
+                <input type="radio" id="pay-credit" name="payment_method" value="credit_card" checked required>
+                <label for="pay-credit">Credit Card</label><br>
+
+                <input type="radio" id="pay-debit" name="payment_method" value="debit_card">
+                <label for="pay-debit">Debit Card</label><br>
+
+                <input type="radio" id="pay-netbank" name="payment_method" value="bank_transfer">
+                <label for="pay-netbank">Direct Bank Transfer / UPI</label>
+            </fieldset>
+
+            <p>
+                <label for="card-name">Name on Card *:</label><br>
+                <input type="text" id="card-name" name="card_holder_name" autocomplete="cc-name" required>
+            </p>
+
+            <p>
+                <label for="card-number">Card Number *:</label><br>
+                <input type="text" id="card-number" name="card_number" inputmode="numeric" pattern="[0-9\s]{13,19}" maxlength="19" autocomplete="cc-number" placeholder="0000 0000 0000 0000" required>
+            </p>
+
+            <p>
+                <label for="card-expiry">Expiration Date (MM/YY) *:</label><br>
+                <input type="text" id="card-expiry" name="card_expiry" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp" required>
+            </p>
+
+            <p>
+                <label for="card-cvv">Security Code (CVV/CVC) *:</label><br>
+                <input type="password" id="card-cvv" name="card_cvv" inputmode="numeric" pattern="[0-9]{3,4}" maxlength="4" autocomplete="cc-csc" placeholder="123" required>
+            </p>
+        </fieldset>
+
+        <br>
+
+        <p>
+            <button type="submit">Place Order ($397.44)</button>
+        </p>
+    </form>
+</main>
+
+<hr>
+
+<footer>
+    <p><a href="Products.html">Continue Shopping</a> | <a href="cantact.html">Need Help With Your Order?</a></p>
+    <p><small>&copy; 2026 NexaStore Inc. All rights reserved.</small></p>
+</footer>
+</body>
+</html>

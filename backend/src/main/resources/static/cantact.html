@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Inside <head> -->
+    <link rel="stylesheet" href="%20styles.css">
+
+    <!-- Right before </body> -->
+    <script src="%20app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact NexaStore support or read frequently asked questions.">
+    <title>NexaStore | Contact &amp; Support</title>
+</head>
+<body>
+<a href="#main-content">Skip to main content</a>
+
+<header>
+    <div>
+        <a href="Index.html" aria-label="NexaStore Home">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLif8zcfyAjlFQiDPagJhR32UueEFUIYK2kNilxBsDrz0K9Gry-nE1qdk&s=10" alt="NexaStore Company Logo" width="60" height="48">
+        </a>
+    </div>
+
+    <nav aria-label="Primary Navigation">
+        <ul>
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Products.html">Products</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="cantact.html" aria-current="page">contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<hr>
+
+<main id="main-content">
+    <h1>Contact Customer Support</h1>
+    <p>Have a question about an order, product compatibility, or warranty coverage? Send us a message below.</p>
+
+    <!-- Contact Form -->
+    <section aria-labelledby="contact-form-heading">
+        <h2 id="contact-form-heading">Send a Message</h2>
+
+        <form action="cantact.html" method="post">
+            <p>
+                <label for="contact-name">Your Name *:</label><br>
+                <input type="text" id="contact-name" name="name" autocomplete="name" required>
+            </p>
+
+            <p>
+                <label for="contact-email">Your Email Address *:</label><br>
+                <input type="email" id="contact-email" name="email" autocomplete="email" required>
+            </p>
+
+            <p>
+                <label for="order-ref">Order Number (Optional):</label><br>
+                <input type="text" id="order-ref" name="order_number" placeholder="e.g., NX-2026-8841">
+            </p>
+
+            <p>
+                <label for="subject">Subject *:</label><br>
+                <select id="subject" name="subject" required>
+                    <option value="">-- Choose a topic --</option>
+                    <option value="order_status">Order Status &amp; Tracking</option>
+                    <option value="returns_warranty">Returns, Refunds &amp; Warranty</option>
+                    <option value="technical_support">Product Technical Support</option>
+                    <option value="billing_inquiry">Billing &amp; Invoice Inquiry</option>
+                    <option value="corporate_bulk">Corporate &amp; Bulk Orders</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="message">Message *:</label><br>
+                <textarea id="message" name="message" rows="6" cols="50" placeholder="Describe your question or issue in detail..." required></textarea>
+            </p>
+
+            <p>
+                <button type="submit">Send Message</button>
+            </p>
+        </form>
+    </section>
+
+    <hr>
+
+    <!-- FAQ Section using <details> and <summary> -->
+    <section id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+        <details>
+            <summary>What is NexaStore's return and refund policy?</summary>
+            <p>We offer a 30-day no-questions-asked return window on all hardware in original packaging. Once our warehouse inspects the returned item, refunds are processed back to your original payment method within 3 to 5 business days.</p>
+        </details>
+
+        <details>
+            <summary>How long does shipping take and do you ship internationally?</summary>
+            <p>Domestic orders ship within 24 hours and arrive in 2 to 4 business days via insured courier. International orders to Canada, the UK, Europe, India, and Australia take 5 to 9 business days with customs duties calculated at checkout.</p>
+        </details>
+
+        <details>
+            <summary>What warranty coverage is included with NexaStore products?</summary>
+            <p>All NexaStore electronics, monitors, and peripherals include a standard 2-year manufacturer hardware warranty covering defects in materials and workmanship.</p>
+        </details>
+
+        <details>
+            <summary>Can I modify or cancel my order after placing it?</summary>
+            <p>Orders can be modified or canceled within 2 hours of placement before warehouse dispatch. Contact our support team immediately with your order number.</p>
+        </details>
+    </section>
+
+    <hr>
+
+    <!-- Direct Contact Information -->
+    <section aria-labelledby="direct-contact-heading">
+        <h2 id="direct-contact-heading">Direct Contact Information</h2>
+        <address>
+            <strong>NexaStore Headquarters &amp; Support Center</strong><br>
+            742 Innovation Parkway, Suite 400<br>
+            Austin, TX 78701, United States<br><br>
+            <strong>Customer Support Email:</strong> <a href="mailto:support@nexastoreTeja.example.com">support@nexastore.example.com</a><br>
+            <strong>Enterprise Sales Email:</strong> <a href="mailto:sales@nexastore.exampleTeja.com">sales@nexastore.example.com</a><br>
+            <strong>Toll-Free Phone:</strong> <a href="tel:+18005550199">+1 (800) 555-0199</a><br>
+            <strong>Support Hours:</strong> Monday – Friday, <time datetime="08:00">8:00 AM</time> to <time datetime="18:00">6:00 PM</time> CST
+        </address>
+    </section>
+</main>
+
+<hr>
+
+<footer>
+    <p><a href="Index.html">Return to Home Page</a></p>
+    <p><small>&copy; 2026 NexaStore Inc. All rights reserved.</small></p>
+</footer>
+</body>
+</html>
