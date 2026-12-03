@@ -6,12 +6,13 @@
 
     <!-- Right before </body> -->
     <script src="%20app.js" defer></script>
+    <script src="logout.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="NexaStore - Pure HTML5 Electronics and Workspace Gear Storefront">
     <title>NexaStore | Home</title>
     <link rel="icon" type="image/png" href=""https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLif8zcfyAjlFQiDPagJhR32UueEFUIYK2kNilxBsDrz0K9Gry-nE1qdk&s=10" alt="NexaStore Company Logo">
-
+    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLif8zcfyAjlFQiDPagJhR32UueEFUIYK2kNilxBsDrz0K9Gry-nE1qdk&s=10">
 </head>
 <body>
 
@@ -24,20 +25,31 @@
         <p>Precision Tech &amp; Ergonomic Gear</p>
     </div>
 
+
     <nav aria-label="Primary Navigation">
         <ul>
             <li><a href="Index.html" aria-current="page">Home</a></li>
             <li><a href="Products.html">Products</a></li>
-            <li><a href="register.html">Register</a></li>
             <li><a href="checkout.html">Checkout</a></li>
             <li><a href="cantact.html">Contact</a></li>
+            <li>
+                <button type="button" id="logoutBtn">Logout</button>
+            </li>
+
+
+
         </ul>
     </nav>
+
 
     <form action="Products.html" method="get" role="search" aria-label="Site Search">
         <label for="site-search">Search catalog:</label>
         <input type="search" id="site-search" name="q" placeholder="Search laptops, audio, desks..." required>
         <button type="submit">Search</button>
+
+
+
+
     </form>
 </header>
 
@@ -65,7 +77,7 @@
             <h3>KeyChronos Pro Mechanical Keyboard</h3>
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxa_SI-Dat7JLaud-LDHiP_42glHebd2DIwWnytcfa-Q&s=10" alt="KeyChronos Pro 75% Aluminum Mechanical Keyboard" width="240" height="180">
             <p>Hot-swappable tactile switches housed in a CNC-machined aluminum frame with tri-mode wireless connectivity.</p>
-            <p><strong>Price:</strong> $149.00</p>
+            <p><strong>Price:</strong> ₹3000.00</p>
             <p><a href="Products.html">View Specifications</a></p>
         </article>
 
@@ -73,7 +85,7 @@
             <h3>AuraSound ANC Studio Headphones</h3>
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiH5hJ-fQN6LqYyMOgSFR5KC4LMIzlKh5iTfgGnbM3uA&s=10" alt="AuraSound Over-Ear Active Noise Cancelling Headphones" width="240" height="180">
             <p>40mm planar magnetic drivers with adaptive hybrid noise cancellation and 45-hour battery life.</p>
-            <p><strong>Price:</strong> $279.00</p>
+            <p><strong>Price:</strong> ₹5000.00</p>
             <p><a href="Products.html">View Specifications</a></p>
         </article>
 
@@ -81,7 +93,7 @@
             <h3>VisionUltra 34" Curved OLED Monitor</h3>
             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQexRYkYQsDjn8RhlV-loBarDageZmCCipDk---gM_XJA&s=10" alt="VisionUltra 34-inch Curved Ultrawide OLED Display" width="240" height="180">
             <p>WQHD 240Hz refresh rate with 99% DCI-P3 color accuracy and 90W USB-C Power Delivery.</p>
-            <p><strong>Price:</strong> $799.00</p>
+            <p><strong>Price:</strong> ₹8000.00</p>
             <p><a href="Products.html#prod-3">View Specifications</a></p>
         </article>
     </section>

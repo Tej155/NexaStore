@@ -1,169 +1,97 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Inside <head> -->
-    <link rel="stylesheet" href="%20styles.css">
-
-    <!-- Right before </body> -->
-    <script src="%20app.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Create a new NexaStore customer and developer account.">
-    <title>NexaStore | Account Registration</title>
+    <title>NexaStore | Signup</title>
+    <link rel="stylesheet" href="Login.css">
+    <script src="signup.js" defer></script>
+    <script src="login.js" defer></script>
+
 </head>
 <body>
-<a href="#main-content">Skip to main content</a>
+
 <header>
     <div>
-        <a href="Index.html" aria-label="NexaStore Home">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLif8zcfyAjlFQiDPagJhR32UueEFUIYK2kNilxBsDrz0K9Gry-nE1qdk&s=10" alt="NexaStore Company Logo" width="60" height="48">
+        <a href="Index.html">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLif8zcfyAjlFQiDPagJhR32UueEFUIYK2kNilxBsDrz0K9Gry-nE1qdk&s=10"
+                 alt="NexaStore Logo" width="60" height="48">
         </a>
         <p>Precision Tech &amp; Ergonomic Gear</p>
     </div>
 
-
-    <nav aria-label="Primary Navigation">
-        <ul>
-            <li><a href="Index.html">Home</a></li>
-            <li><a href="Products.html">Products</a></li>
-            <li><a href="register.html" aria-current="page">Register</a></li>
-            <li><a href="checkout.html">Checkout</a></li>
-            <li><a href="cantact.html">Contact</a></li>
-        </ul>
-    </nav>
+<!--    <nav>-->
+<!--        <ul>-->
+<!--            <li><a href="Index.html">Home</a></li>-->
+<!--            <li><a href="Products.html">Products</a></li>-->
+<!--            <li><a href="register.html">Register</a></li>-->
+<!--            <li><a href="login.html">Login</a></li>-->
+<!--        </ul>-->
+<!--    </nav>-->
 </header>
 
-<hr>
+<main>
+    <section class="auth-container">
+        <div class="auth-card">
 
-<main id="main-content">
-    <h1>Create Your NexaStore Account</h1>
-    <p>Complete the form below to register. Fields marked with an asterisk (*) are required.</p>
+            <h1>Create Account</h1>
+            <p>Join NexaStore and explore our products.</p>
 
-    <form action="Index.html" method="post" enctype="multipart/form-data">
-        <!-- Personal & Account Credentials -->
-        <fieldset>
-            <legend>Account &amp; Personal Details</legend>
+            <form id="signupForm">
 
-            <p>
-                <label for="full-name">Full Name *:</label><br>
-                <input type="text" id="full-name" name="full_name" autocomplete="name" placeholder="Jane Doe" required>
-            </p>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username"
+                           name="username"
+                           placeholder="Enter your username"
+                           required>
+                </div>
 
-            <p>
-                <label for="email">Email Address *:</label><br>
-                <input type="email" id="email" name="email" autocomplete="email" placeholder="jane.doe@example.com" required>
-            </p>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+                </div>
 
-            <p>
-                <label for="password">Password * (minimum 8 characters):</label><br>
-                <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" aria-describedby="pwd-help" required>
-                <br>
-                <small id="pwd-help">Use at least 8 characters including letters and numbers.</small>
-            </p>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                           name="password"
+                           placeholder="Create a password"
+                           minlength="8"
+                           required>
+                </div>
 
-            <p>
-                <label for="dob">Date of Birth *:</label><br>
-                <input type="date" id="dob" name="dob" max="2008-11-28" autocomplete="bday" required>
-            </p>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                           name="confirmPassword"
+                           placeholder="Confirm your password"
+                           minlength="8"
+                           required>
+                </div>
 
-            <fieldset>
-                <legend>Gender *:</legend>
-                <input type="radio" id="gender-female" name="gender" value="female" required>
-                <label for="gender-female">Female</label><br>
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
 
-                <input type="radio" id="gender-male" name="gender" value="male">
-                <label for="gender-male">Male</label><br>
+                <p id="message" role="status"></p>
 
-                <input type="radio" id="gender-nonbinary" name="gender" value="non-binary">
-                <label for="gender-nonbinary">Non-binary</label><br>
+            </form>
 
-                <input type="radio" id="gender-prefer-not" name="gender" value="prefer_not_to_say">
-                <label for="gender-prefer-not">Prefer not to say</label>
-            </fieldset>
-        </fieldset>
+            <div class="auth-footer">
+                Already have an account?
+                <a href="login.html">Login here</a>
+            </div>
 
-        <br>
-
-        <!-- Contact & Location Details -->
-        <fieldset>
-            <legend>Contact &amp; Location</legend>
-
-            <p>
-                <label for="phone">Phone Number *:</label><br>
-                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+1-555-234-5678" pattern="[+0-9\s\-()]{7,20}" required>
-            </p>
-
-            <p>
-                <label for="address">Street Address *:</label><br>
-                <textarea id="address" name="address" rows="3" cols="40" autocomplete="street-address" placeholder="123 Main Street, Apt 4B, City, State, ZIP" required></textarea>
-            </p>
-
-            <p>
-                <label for="country">Country *:</label><br>
-                <select id="country" name="country" autocomplete="country" required>
-                    <option value="">-- Select your country --</option>
-                    <option value="US">United States</option>
-                    <option value="CA">Canada</option>
-                    <option value="GB">United Kingdom</option>
-                    <option value="IN">India</option>
-                    <option value="DE">Germany</option>
-                    <option value="AU">Australia</option>
-                    <option value="JP">Japan</option>
-                    <option value="OTHER">Other</option>
-                </select>
-            </p>
-        </fieldset>
-
-        <br>
-
-        <!-- Skills & Profile Media -->
-        <fieldset>
-            <legend>Professional Profile &amp; Skills</legend>
-
-            <fieldset>
-                <legend>Select Your Technical Skills (choose all that apply):</legend>
-                <input type="checkbox" id="skill-html" name="skills[]" value="html_css">
-                <label for="skill-html">HTML5 &amp; Web Accessibility</label><br>
-
-                <input type="checkbox" id="skill-software" name="skills[]" value="software_eng">
-                <label for="skill-software">Software Engineering</label><br>
-
-                <input type="checkbox" id="skill-design" name="skills[]" value="ui_ux_design">
-                <label for="skill-design">UI/UX &amp; Product Design</label><br>
-
-                <input type="checkbox" id="skill-video" name="skills[]" value="video_audio">
-                <label for="skill-video">Audio &amp; Video Production</label><br>
-
-                <input type="checkbox" id="skill-hardware" name="skills[]" value="hardware_modding">
-                <label for="skill-hardware">Custom PC &amp; Keyboard Building</label>
-            </fieldset>
-
-            <p>
-                <label for="profile-pic">Upload Profile Picture (JPG, PNG, or WebP):</label><br>
-                <input type="file" id="profile-pic" name="profile_picture" accept="image/jpeg,image/png,image/webp">
-            </p>
-        </fieldset>
-
-        <br>
-
-        <!-- Terms and Submission -->
-        <p>
-            <input type="checkbox" id="terms" name="terms_accepted" value="yes" required>
-            <label for="terms">I have read and agree to the <a href="cantact.html#faq">Terms and Conditions</a> and Privacy Policy. *</label>
-        </p>
-
-        <p>
-            <button type="submit">Create Account</button>
-            <button type="reset">Reset Form</button>
-        </p>
-    </form>
+        </div>
+    </section>
 </main>
 
-<hr>
-
-<footer>
-    <p>Already have an account? <a href="checkout.html">Continue to Checkout</a></p>
-    <p><small>&copy; 2026 NexaStore Inc. All rights reserved.</small></p>
-</footer>
+<script src="signup.js"></script>
 </body>
 </html>
+
