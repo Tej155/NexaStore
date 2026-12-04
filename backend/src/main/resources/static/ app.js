@@ -1,4 +1,3 @@
-
 /* ==========================================================================
    NexaStore — Full Stack JavaScript
    Spring Boot + MySQL + Cart + Checkout
@@ -109,6 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
       observer.observe(el);
 
     });
+
   }
 
   /* ------------------------------------------------------------------------
@@ -725,51 +725,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-     5. Contact Page
+     5. Contact Page — FAQ Accordion
+
+     IMPORTANT:
+     Contact form submission is handled only by contact.js.
+     Do not add another contactForm submit listener here.
      ------------------------------------------------------------------------ */
 
   const faqSection = document.getElementById("faq");
 
   if (faqSection) {
 
-    const contactForm = document.querySelector(
-      'section[aria-labelledby="contact-form-heading"] form'
-    );
-
-    if (contactForm) {
-
-      contactForm.addEventListener("submit", (event) => {
-
-        event.preventDefault();
-
-        const sender = document.getElementById(
-          "contact-name"
-        )?.value.trim();
-
-        const subjectSelect = document.getElementById(
-          "subject"
-        );
-
-        const topic =
-          subjectSelect?.options[
-            subjectSelect.selectedIndex
-          ]?.text || "Support";
-
-        contactForm.reset();
-
-        showBanner(
-          `Thanks, ${sender}! Your "${topic}" inquiry has been received. Ticket #SUP-${Date.now().toString().slice(-5)}.`
-        );
-
-      });
-
-    }
-
-    // FAQ Accordion
-
-    const allDetails = faqSection.querySelectorAll(
-      "details"
-    );
+    const allDetails = faqSection.querySelectorAll("details");
 
     allDetails.forEach((targetDetail) => {
 

@@ -28,7 +28,14 @@ public class AuthController {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // ================= SIGNUP =================
+    // ================ TEST API ================
+
+    @GetMapping("/test")
+    public String test() {
+        return "Auth Controller is working!";
+    }
+
+    // ================ SIGNUP ================
 
     @PostMapping("/signup")
     public ResponseEntity<?> signup(
@@ -50,7 +57,9 @@ public class AuthController {
                     .body("Password must contain at least 8 characters");
         }
 
-        String email = request.getEmail().trim().toLowerCase();
+        String email = request.getEmail()
+                .trim()
+                .toLowerCase();
 
         if (userRepository.existsByEmail(email)) {
             return ResponseEntity.badRequest()
@@ -76,7 +85,7 @@ public class AuthController {
         );
     }
 
-    // ================= LOGIN =================
+    // ================ LOGIN ================
 
     @PostMapping("/login")
     public ResponseEntity<?> login(
@@ -95,26 +104,18 @@ public class AuthController {
                 .trim()
                 .toLowerCase();
 
-        // Find user in MySQL
         User user = userRepository
                 .findByEmail(email)
                 .orElse(null);
 
         if (user == null) {
-            System.out.println("LOGIN DEBUG: User not found");
             return ResponseEntity.status(401)
                     .body("Invalid email or password");
         }
 
-        // Verify BCrypt password
         boolean passwordMatches = passwordEncoder.matches(
                 request.getPassword(),
                 user.getPassword()
-        );
-
-        System.out.println("LOGIN DEBUG: User found");
-        System.out.println(
-                "LOGIN DEBUG: Password matches = " + passwordMatches
         );
 
         if (!passwordMatches) {
@@ -122,7 +123,6 @@ public class AuthController {
                     .body("Invalid email or password");
         }
 
-        // Login successful
         return ResponseEntity.ok(
                 new AuthResponse(
                         "Login successful!",

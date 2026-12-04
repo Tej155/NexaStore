@@ -5,80 +5,529 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Login to your NexaStore account">
+
     <title>Login | NexaStore</title>
 
     <link rel="stylesheet" href="%20styles.css">
+
+    <style>
+        .auth-container {
+            min-height: 75vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .auth-layout {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 45px;
+        }
+
+        .auth-card {
+            flex: 1;
+            max-width: 460px;
+            min-width: 280px;
+        }
+
+        /* Doll */
+
+        .login-doll {
+            width: 300px;
+            flex-shrink: 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .login-doll svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+            animation: doll-breathe 3s ease-in-out infinite;
+        }
+
+        .doll-message {
+            display: inline-block;
+            background: white;
+            color: #333;
+            padding: 12px 18px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.12);
+            font-size: 14px;
+            margin-bottom: 10px;
+            animation: message-float 3s ease-in-out infinite;
+        }
+
+        .doll-head {
+            transform-box: view-box;
+            transform-origin: 150px 190px;
+            transition: transform .2s ease-out;
+            will-change: transform;
+        }
+
+        .doll-eye {
+            opacity: 1;
+            transition: opacity .2s ease;
+        }
+
+        .doll-arm {
+            transform-box: view-box;
+            transition: transform .45s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .doll-arm-left {
+            transform-origin: 79px 245px;
+        }
+
+        .doll-arm-right {
+            transform-origin: 221px 245px;
+        }
+
+        .doll-hands {
+            opacity: 0;
+            transform: translateY(65px) scale(.75);
+            transform-origin: 150px 145px;
+            transition:
+                opacity .25s ease,
+                transform .5s cubic-bezier(.2,.8,.2,1);
+            pointer-events: none;
+        }
+
+        /* Password animation */
+
+        .login-doll.covering .doll-hands {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .login-doll.covering .doll-eye {
+            opacity: 0;
+        }
+
+        .login-doll.covering .doll-arm-left {
+            transform: rotate(-35deg) translate(25px,-25px);
+        }
+
+        .login-doll.covering .doll-arm-right {
+            transform: rotate(35deg) translate(-25px,-25px);
+        }
+
+        .login-doll.covering .doll-head {
+            transform: rotate(-3deg);
+        }
+
+        .doll-mouth {
+            transition: transform .2s ease;
+        }
+
+        @keyframes doll-breathe {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes message-float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .auth-layout {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .login-doll {
+                width: 190px;
+                order: -1;
+            }
+
+            .login-doll svg {
+                max-width: 180px;
+                max-height: 210px;
+            }
+
+            .auth-card {
+                width: 100%;
+                max-width: 460px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .login-doll svg,
+            .doll-message {
+                animation: none;
+            }
+
+            .doll-head,
+            .doll-arm,
+            .doll-hands {
+                transition-duration: .01ms;
+            }
+        }
+    </style>
+
     <script src="app.js" defer></script>
     <script src="login.js" defer></script>
+    <script src="login-doll.js" defer></script>
 </head>
 
 <body>
 
 <header>
     <nav class="navbar">
-<!--        <a href="index.html" class="logo">NexaStore</a>-->
-        <div class="nav-links">
-
-        </div>
+        <div class="nav-links"></div>
     </nav>
 </header>
 
 <main class="auth-container">
 
-    <section class="auth-card">
+    <div class="auth-layout">
 
-        <h1>Welcome Back</h1>
-        <p>Sign in to continue shopping with NexaStore.</p>
+        <!-- Animated Doll -->
 
-        <form id="loginForm">
+        <aside class="login-doll"
+               id="loginDoll"
+               aria-hidden="true">
 
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Enter your email"
-                        autocomplete="email"
-                        required>
+            <div class="doll-message" id="dollMessage">
+                Hi! Welcome back 😊
             </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required>
+            <svg viewBox="0 0 300 390"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+                    <linearGradient id="hoodieColor" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffb5d2"/>
+                        <stop offset="100%" stop-color="#ec75aa"/>
+                    </linearGradient>
+
+                    <linearGradient id="hairColor" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#75412e"/>
+                        <stop offset="100%" stop-color="#382019"/>
+                    </linearGradient>
+
+                    <linearGradient id="skinColor" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffe0c8"/>
+                        <stop offset="100%" stop-color="#f6bda0"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Body and head -->
+
+                <g>
+
+                    <!-- Body -->
+
+                    <path d="M90 225 Q150 205 210 225
+                             L238 340 Q150 360 62 340 Z"
+                          fill="url(#hoodieColor)"
+                          stroke="#dc669b"
+                          stroke-width="3"/>
+
+                    <path d="M95 220 Q150 170 205 220
+                             L215 255 Q150 280 85 255 Z"
+                          fill="#f28ab6"/>
+
+                    <!-- Hoodie details -->
+
+                    <path d="M150 255 L150 340"
+                          stroke="#d75e95"
+                          stroke-width="3"/>
+
+                    <circle cx="150" cy="280" r="4" fill="#fff0f6"/>
+                    <circle cx="150" cy="302" r="4" fill="#fff0f6"/>
+
+                    <!-- Arms -->
+
+                    <path class="doll-arm doll-arm-left"
+                          d="M79 245 Q35 265 65 300"
+                          fill="none"
+                          stroke="#ec82b0"
+                          stroke-width="26"
+                          stroke-linecap="round"/>
+
+                    <path class="doll-arm doll-arm-right"
+                          d="M221 245 Q265 265 235 300"
+                          fill="none"
+                          stroke="#ec82b0"
+                          stroke-width="26"
+                          stroke-linecap="round"/>
+
+                </g>
+
+                <!-- Head: moves toward cursor -->
+
+                <g id="dollHead" class="doll-head">
+
+                    <!-- Back hair -->
+
+                    <path d="M75 125 C48 35 105 20 150 30
+                             C222 12 255 75 224 145
+                             L220 220 L80 220 Z"
+                          fill="url(#hairColor)"/>
+
+                    <!-- Neck -->
+
+                    <rect x="128" y="185" width="44" height="48"
+                          rx="18" fill="url(#skinColor)"/>
+
+                    <!-- Face -->
+
+                    <ellipse cx="150" cy="135" rx="73" ry="83"
+                             fill="url(#skinColor)"
+                             stroke="#e7a98d"
+                             stroke-width="2"/>
+
+                    <!-- Front hair -->
+
+                    <path d="M78 123 Q66 44 137 45
+                             Q208 25 226 103
+                             Q207 77 180 89
+                             Q140 111 109 91
+                             Q100 117 78 123 Z"
+                          fill="url(#hairColor)"/>
+
+                    <path d="M104 79 Q132 35 174 65
+                             Q145 72 134 104
+                             Q120 89 104 79 Z"
+                          fill="#603323"/>
+
+                    <!-- Hair bun -->
+
+                    <circle cx="150" cy="39" r="29" fill="#593020"/>
+                    <circle cx="140" cy="29" r="15" fill="#75412e"/>
+
+                    <!-- Hair ribbon -->
+
+                    <path d="M130 35 Q111 18 108 35
+                             Q110 50 135 43 Z"
+                          fill="#ff76ac"/>
+
+                    <path d="M148 36 Q169 16 179 33
+                             Q174 49 148 44 Z"
+                          fill="#ff76ac"/>
+
+                    <!-- Ears -->
+
+                    <ellipse cx="77" cy="145" rx="12" ry="19"
+                             fill="#f6c3a7"/>
+
+                    <ellipse cx="223" cy="145" rx="12" ry="19"
+                             fill="#f6c3a7"/>
+
+                    <!-- Eyes -->
+
+                    <g class="doll-eye">
+
+                        <ellipse cx="120" cy="139" rx="16" ry="22"
+                                 fill="white"/>
+
+                        <ellipse cx="180" cy="139" rx="16" ry="22"
+                                 fill="white"/>
+
+                        <g id="dollPupils">
+
+                            <ellipse id="leftPupil"
+                                     cx="120" cy="139"
+                                     rx="9" ry="14"
+                                     fill="#38251e"/>
+
+                            <ellipse id="rightPupil"
+                                     cx="180" cy="139"
+                                     rx="9" ry="14"
+                                     fill="#38251e"/>
+
+                            <circle cx="123" cy="133" r="4" fill="white"/>
+                            <circle cx="183" cy="133" r="4" fill="white"/>
+
+                        </g>
+
+                        <path d="M102 116 Q120 105 136 116"
+                              fill="none"
+                              stroke="#583326"
+                              stroke-width="4"
+                              stroke-linecap="round"/>
+
+                        <path d="M164 116 Q180 105 198 116"
+                              fill="none"
+                              stroke="#583326"
+                              stroke-width="4"
+                              stroke-linecap="round"/>
+
+                    </g>
+
+                    <!-- Cheeks -->
+
+                    <ellipse cx="100" cy="167" rx="15" ry="8"
+                             fill="#f28e9e" opacity=".45"/>
+
+                    <ellipse cx="200" cy="167" rx="15" ry="8"
+                             fill="#f28e9e" opacity=".45"/>
+
+                    <!-- Nose -->
+
+                    <path d="M147 157 Q150 163 154 157"
+                          fill="none"
+                          stroke="#d58f7c"
+                          stroke-width="2"/>
+
+                    <!-- Smile -->
+
+                    <path class="doll-mouth"
+                          d="M133 179 Q150 194 167 179"
+                          fill="none"
+                          stroke="#a94e62"
+                          stroke-width="3"
+                          stroke-linecap="round"/>
+
+                </g>
+
+                <!-- Hands move over the eyes -->
+
+                <g class="doll-hands" id="dollHands">
+
+                    <path d="M94 129 Q91 105 111 105
+                             Q129 106 139 135
+                             L145 164 Q135 181 119 167
+                             L100 151 Z"
+                          fill="url(#skinColor)"
+                          stroke="#e7a98d"
+                          stroke-width="2"/>
+
+                    <path d="M206 129 Q209 105 189 105
+                             Q171 106 161 135
+                             L155 164 Q165 181 181 167
+                             L200 151 Z"
+                          fill="url(#skinColor)"
+                          stroke="#e7a98d"
+                          stroke-width="2"/>
+
+                    <!-- Fingers -->
+
+                    <path d="M102 119 Q108 109 116 122
+                             M112 113 Q120 105 127 122
+                             M122 118 Q131 112 136 132
+                             M198 119 Q192 109 184 122
+                             M188 113 Q180 105 173 122
+                             M178 118 Q169 112 164 132"
+                          fill="none"
+                          stroke="#e7a98d"
+                          stroke-width="3"
+                          stroke-linecap="round"/>
+
+                </g>
+
+                <!-- Legs -->
+
+                <path d="M100 335 L97 370 L142 370 L148 338 Z"
+                      fill="#45648d"/>
+
+                <path d="M155 338 L162 370 L207 370 L199 335 Z"
+                      fill="#45648d"/>
+
+                <!-- Shoes -->
+
+                <path d="M95 361 Q80 365 82 380
+                         Q110 391 148 381 L144 368 Z"
+                      fill="#fff"
+                      stroke="#e8a5c2"
+                      stroke-width="3"/>
+
+                <path d="M160 368 L156 381
+                         Q190 391 218 380
+                         Q220 365 204 361 Z"
+                      fill="#fff"
+                      stroke="#e8a5c2"
+                      stroke-width="3"/>
+
+            </svg>
+
+        </aside>
+
+        <!-- Login Form -->
+
+        <section class="auth-card">
+
+            <h1>Welcome Back</h1>
+
+            <p>Sign in to continue shopping with NexaStore.</p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                </div>
+
+                <div class="form-options">
+
+                    <label>
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Sign In
+                </button>
+
+                <p id="loginMessage" role="status"></p>
+
+            </form>
+
+            <div class="auth-footer">
+
+                <p>
+                    Don't have an account?
+                    <a href="register.html">Create Account</a>
+                </p>
+
             </div>
 
-            <div class="form-options">
-                <label>
-                    <input type="checkbox" id="rememberMe">
-                    Remember me
-                </label>
+        </section>
 
-                <a href="#" id="forgotPassword">Forgot password?</a>
-            </div>
-
-            <button type="submit" class="auth-button">
-                Sign In
-            </button>
-
-            <p id="loginMessage" role="status"></p>
-
-        </form>
-
-        <div class="auth-footer">
-            <p>
-                Don't have an account?
-                <a href="register.html">Create Account</a>
-            </p>
-        </div>
-
-    </section>
+    </div>
 
 </main>
 

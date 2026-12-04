@@ -781,3 +781,13 @@ body > footer a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+#formStatus {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#sendMessageBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
